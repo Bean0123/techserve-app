@@ -586,7 +586,10 @@ function v(id){return document.getElementById(id).value.trim()}
 function setErr(k,m){var e=document.getElementById("e-"+k);e.textContent=m||"";var f=document.getElementById(k);if(f)f.classList.toggle("bad",!!m)}
 document.getElementById("send").onclick=function(){
  var ok=true,svVal=v("sv"),stVal=v("st"),eqVal=v("eq"),dsVal=v("ds"),prVal=v("pr"),nmVal=v("nm"),ctVal=v("ct");
- var cOk=/^\S+@\S+\.\S+$/.test(ctVal)||/^[+\d][\d\s-]{7,}$/.test(ctVal);
+ var isEmail=/^\S+@\S+\.\S+$/.test(ctVal);
+ var digitsOnly=ctVal.replace(/[\s-]/g,"");
+ var isPhone=/^(\+30)?\d{10}$/.test(digitsOnly);
+ var cOk=isEmail||isPhone;
  function chk(k,bad,m){setErr(k,bad?m:"");if(bad)ok=false}
  chk("sv",!svVal,"Επιλέξτε κατηγορία υπηρεσίας.");
  chk("st",!stVal,"Επιλέξτε εγκατάσταση εξυπηρέτησης.");
@@ -594,7 +597,7 @@ document.getElementById("send").onclick=function(){
  chk("ds",dsVal.length<10,"Περιγράψτε το πρόβλημα (τουλάχιστον 10 χαρακτήρες).");
  chk("pr",!prVal,"Επιλέξτε προτεραιότητα.");
  chk("nm",nmVal.length<3,"Συμπληρώστε το ονοματεπώνυμό σας.");
- chk("ct",!cOk,"Δώστε έγκυρο τηλέφωνο ή email.");
+ chk("ct",!cOk,"Δώστε έγκυρο 10ψήφιο τηλέφωνο ή email.");
  if(!ok){var b=document.querySelector(".bad");if(b)b.focus();return}
 
  var now=new Date();
